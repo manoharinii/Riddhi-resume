@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Riddhi Shinde</title>
+
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'VT323', monospace;
+    background: radial-gradient(circle at top, #2b0d2f, #050005);
+    color: #ffc0cb;
+    overflow-x: hidden;
+}
+
+/* subtle grid stars */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(#ffffff22 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.2;
+    z-index: -2;
+}
+
+#particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 40px;
+}
+
+h1 {
+    font-size: 40px;
+    color: #ff9ecb;
+}
+
+h2 {
+    color: #ffb6d9;
+    border-bottom: 1px solid #ffb6d955;
+    padding-bottom: 5px;
+}
+
+.card {
+    background: rgba(255, 182, 217, 0.05);
+    border: 1px solid #ffb6d955;
+    padding: 20px;
+    margin-top: 15px;
+    backdrop-filter: blur(6px);
+}
+
+a {
+    color: #ffd6ea;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: white;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+.ascii {
+    white-space: pre;
+    font-size: 6px;
+    line-height: 6px;
+    color: #ff9ecb;
+    opacity: 0.6;
+    overflow-x: auto;
+    margin-bottom: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="container">
+
+<div class="ascii">
+<!-- YOUR ASCII ART -->
+:contentReference[oaicite:0]{index=0}
+</div>
+
+<h1>Riddhi Shinde</h1>
+<p>📞 9881396903</p>
+<p>📧 riddhi.shinde25@pccoepune.org</p>
+
+<h2>Objective</h2>
+<div class="card">
+Aspiring engineer interested in rocketry and avionics. 
+Currently learning Python and experienced in C programming. 
+Looking to explore real-world aerospace systems.
+</div>
+
+<h2>Education</h2>
+<div class="card">
+<p>Sanskriti School — 10th (94%)</p>
+<p>Aditya English Medium School — 12th (75.6%)</p>
+</div>
+
+<h2>Technical Skills</h2>
+<div class="card">
+<ul>
+<li>C Programming (Basics)</li>
+<li>Python (Learning)</li>
+<li>Canva (Design Tool)</li>
+</ul>
+</div>
+
+<h2>Projects</h2>
+<div class="card">
+<p>Portfolio Website: 
+<a href="https://riddhishinde-c90753.webflow.io/" target="_blank">View</a></p>
+
+<p>Logic Gate App: 
+<a href="https://logic-gate.netlify.app/" target="_blank">View</a></p>
+
+<p>Currently Working On: <strong>Python from Python</strong></p>
+</div>
+
+<h2>Interests</h2>
+<div class="card">
+<ul>
+<li>Electronics</li>
+<li>Rocketry & Space Technology</li>
+<li>Avionics</li>
+<li>Intersection of Art & Technology</li>
+</ul>
+</div>
+
+<h2>Skills</h2>
+<div class="card">
+<ul>
+<li>Proficient Speaker</li>
+<li>Teamwork</li>
+<li>Problem Solving</li>
+</ul>
+</div>
+
+</div>
+
+<script>
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for (let i = 0; i < 80; i++) {
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 2 + 0.5,
+        speedY: Math.random() * 0.3 + 0.1,
+        opacity: Math.random() * 0.5 + 0.2
+    });
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 182, 193, ${p.opacity})`;
+        ctx.fill();
+
+        p.y += p.speedY;
+
+        if (p.y > canvas.height) {
+            p.y = 0;
+            p.x = Math.random() * canvas.width;
+        }
+    });
+
+    requestAnimationFrame(draw);
+}
+
+draw();
+
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
